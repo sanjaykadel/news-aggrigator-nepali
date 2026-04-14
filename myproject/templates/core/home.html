@@ -1,0 +1,399 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Nepali News Aggregator - Latest News{% endblock %}
+
+{% block content %}
+<div class="app-wrapper">
+    <!-- Main Layout -->
+    <div class="main-layout">
+        <!-- News Grid Section -->
+        <section class="news-grid-section" aria-label="Latest News">
+            <div class="section-header">
+                <h2 class="section-title">Latest Articles</h2>
+                <span class="article-count">{{ news|length }} articles</span>
+            </div>
+            
+            <div class="news-grid">
+                {% for article in news %}
+                <article class="news-card">
+                    {% if article.image_url %}
+                    <figure class="card-figure">
+                        <a href="{{ article.article_url }}" target="_blank" rel="noopener noreferrer" class="image-link">
+                            <img src="{{ article.image_url }}" 
+                                 alt="{{ article.title }}" 
+                                 loading="lazy"
+                                 onerror="this.src='{% static 'images/placeholder.jpg' %}'">
+                            <div class="image-overlay"></div>
+                        </a>
+                        <span class="image-badge">{{ article.source_name }}</span>
+                    </figure>
+                    {% endif %}
+                    
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <span class="source-indicator" style="background-color: {{ article.source_color|default:'#dc2626' }}"></span>
+                            <span class="source-name">{{ article.source_name }}</span>
+                            <time class="publish-time" datetime="{{ article.published_at|date:'Y-m-d' }}">
+                                <i class="far fa-clock"></i>
+                                {{ article.published_at|date:"M d, Y" }}
+                            </time>
+                        </div>
+                        
+                        <h3 class="card-title">
+                            <a href="{{ article.article_url }}" target="_blank" rel="noopener noreferrer">
+                                {{ article.title|truncatechars:80 }}
+                            </a>
+                        </h3>
+                        
+                        <p class="card-excerpt">
+                            {{ article.summary|safe|truncatewords:25 }}
+                        </p>
+                        
+                        <div class="card-footer">
+                            <a href="{{ article.article_url }}" class="read-link" target="_blank" rel="noopener noreferrer">
+                                <span>Read full article</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                            <button class="share-button" onclick="shareArticle('{{ article.title|escapejs }}', '{{ article.article_url|escapejs }}')" aria-label="Share article">
+                                <i class="fas fa-share-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+                {% empty %}
+                <div class="empty-state">
+                    <div class="empty-icon">📰</div>
+                    <h3>No Articles Available</h3>
+                    <p>Please check back later for latest news updates.</p>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- Sidebar -->
+        <aside class="sidebar" aria-label="News Sources">
+            <div class="sidebar-sticky">
+                <div class="sidebar-card">
+                    <div class="sidebar-header">
+                        <h2 class="sidebar-title">
+                            <i class="fas fa-newspaper"></i>
+                            News Channels
+                        </h2>
+                        <span class="channel-count">{{ sidebar_data|length }}</span>
+                    </div>
+
+                    <div class="search-box">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" class="source-search" placeholder="Search channels..." aria-label="Search news sources">
+                    </div>
+
+                    <div class="sources-container">
+                        {% for source, articles in sidebar_data.items %}
+                        <div class="source-group" data-source="{{ source|lower }}">
+                            <button class="source-trigger" aria-expanded="false">
+                                <span class="source-info">
+                                    <span class="source-bullet"></span>
+                                    <span class="source-label">{{ source }}</span>
+                                </span>
+                                <span class="source-meta">
+                                    <span class="article-badge">{{ articles|length }}</span>
+                                    <i class="fas fa-chevron-down trigger-icon"></i>
+                                </span>
+                            </button>
+                            
+                            <div class="source-content">
+                                {% for article in articles %}
+                                <a href="{{ article.article_url }}" 
+                                   class="source-article" 
+                                   target="_blank" 
+                                   rel="noopener noreferrer"
+                                   title="{{ article.title }}">
+                                    <span class="article-text">{{ article.title|truncatechars:55 }}</span>
+                                    <time class="article-time">{{ article.published_at|date:"H:i" }}</time>
+                                </a>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="sidebar-footer">
+                        <button class="collapse-all" id="collapseAllBtn">
+                            <i class="fas fa-chevron-up"></i>
+                            Collapse All
+                        </button>
+                        <button class="expand-all" id="expandAllBtn">
+                            <i class="fas fa-chevron-down"></i>
+                            Expand All
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="stats-card">
+                    <div class="stat-item">
+                        <span class="stat-value">{{ news|length }}</span>
+                        <span class="stat-label">Total Articles</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value">{{ sidebar_data|length }}</span>
+                        <span class="stat-label">News Sources</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value">{{ latest_update|default:"Now" }}</span>
+                        <span class="stat-label">Last Update</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // ==================== ACCORDION FUNCTIONALITY ====================
+    const sourceTriggers = document.querySelectorAll('.source-trigger');
+    
+    sourceTriggers.forEach(trigger => {
+        trigger.addEventListener('click', function(e) {
+            e.preventDefault();
+            const isExpanded = this.getAttribute('aria-expanded') === 'true';
+            this.setAttribute('aria-expanded', !isExpanded);
+        });
+    });
+
+    // ==================== EXPAND/COLLAPSE ALL ====================
+    const expandAllBtn = document.getElementById('expandAllBtn');
+    const collapseAllBtn = document.getElementById('collapseAllBtn');
+    
+    if (expandAllBtn) {
+        expandAllBtn.addEventListener('click', function() {
+            sourceTriggers.forEach(trigger => {
+                trigger.setAttribute('aria-expanded', 'true');
+            });
+        });
+    }
+    
+    if (collapseAllBtn) {
+        collapseAllBtn.addEventListener('click', function() {
+            sourceTriggers.forEach(trigger => {
+                trigger.setAttribute('aria-expanded', 'false');
+            });
+        });
+    }
+
+    // ==================== SEARCH CHANNELS ====================
+    const searchInput = document.querySelector('.source-search');
+    const sourceGroups = document.querySelectorAll('.source-group');
+    
+    if (searchInput) {
+        searchInput.addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase().trim();
+            
+            sourceGroups.forEach(group => {
+                const sourceName = group.dataset.source || '';
+                if (sourceName.includes(searchTerm) || searchTerm === '') {
+                    group.style.display = 'block';
+                } else {
+                    group.style.display = 'none';
+                }
+            });
+        });
+    }
+
+    // ==================== SHARE FUNCTIONALITY ====================
+    window.shareArticle = function(title, url) {
+        if (navigator.share) {
+            navigator.share({
+                title: title,
+                url: url
+            }).catch(console.error);
+        } else {
+            // Fallback - copy to clipboard
+            navigator.clipboard.writeText(url).then(() => {
+                showNotification('Link copied to clipboard!', 'success');
+            }).catch(() => {
+                prompt('Copy this link:', url);
+            });
+        }
+    };
+
+    // ==================== NOTIFICATION FUNCTION ====================
+    function showNotification(message, type) {
+        const notification = document.createElement('div');
+        notification.className = `notification ${type}`;
+        notification.innerHTML = `
+            <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-info-circle'}"></i>
+            <span>${message}</span>
+        `;
+        document.body.appendChild(notification);
+        
+        setTimeout(() => {
+            notification.classList.add('show');
+        }, 100);
+        
+        setTimeout(() => {
+            notification.classList.remove('show');
+            setTimeout(() => {
+                notification.remove();
+            }, 300);
+        }, 3000);
+    }
+
+    // ==================== LAZY LOADING WITH INTERSECTION OBSERVER ====================
+    const cards = document.querySelectorAll('.news-card');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.1,
+        rootMargin: '50px'
+    });
+
+    cards.forEach(card => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(20px)';
+        card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+        observer.observe(card);
+    });
+
+    // ==================== CLOSE DROPDOWNS WHEN CLICKING OUTSIDE ====================
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.source-group')) {
+            sourceTriggers.forEach(trigger => {
+                // Optional: Uncomment if you want to auto-collapse
+                // trigger.setAttribute('aria-expanded', 'false');
+            });
+        }
+    });
+
+    // ==================== GLOBAL SEARCH INTEGRATION ====================
+    document.addEventListener('globalSearch', function(e) {
+        const searchTerm = e.detail.searchTerm;
+        if (searchTerm) {
+            // Highlight matching articles
+            const articles = document.querySelectorAll('.news-card');
+            articles.forEach(article => {
+                const title = article.querySelector('.card-title a')?.textContent.toLowerCase();
+                const excerpt = article.querySelector('.card-excerpt')?.textContent.toLowerCase();
+                
+                if (title?.includes(searchTerm) || excerpt?.includes(searchTerm)) {
+                    article.style.display = 'block';
+                    article.style.border = '2px solid var(--accent-500)';
+                } else {
+                    article.style.display = 'none';
+                }
+            });
+            
+            // Update article count
+            const visibleCount = document.querySelectorAll('.news-card[style*="display: block"]').length;
+            const articleCountSpan = document.querySelector('.article-count');
+            if (articleCountSpan) {
+                articleCountSpan.textContent = `${visibleCount} articles`;
+            }
+        } else {
+            // Reset all articles
+            const articles = document.querySelectorAll('.news-card');
+            articles.forEach(article => {
+                article.style.display = 'block';
+                article.style.border = 'none';
+            });
+            const articleCountSpan = document.querySelector('.article-count');
+            if (articleCountSpan && articleCountSpan.textContent.includes('/')) {
+                articleCountSpan.textContent = articleCountSpan.textContent.split('/')[0];
+            }
+        }
+    });
+});
+</script>
+
+<style>
+/* Additional notification styles */
+.notification {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: white;
+    color: var(--gray-800);
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    z-index: 1000;
+    transition: transform 0.3s ease;
+    border-left: 4px solid;
+}
+
+.notification.show {
+    transform: translateX(-50%) translateY(0);
+}
+
+.notification.success {
+    border-left-color: #10b981;
+}
+
+.notification.success i {
+    color: #10b981;
+}
+
+.notification.error {
+    border-left-color: var(--accent-500);
+}
+
+.notification.error i {
+    color: var(--accent-500);
+}
+
+/* Loading animation for images */
+.card-figure img {
+    background: linear-gradient(90deg, var(--gray-200) 0%, var(--gray-100) 50%, var(--gray-200) 100%);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+}
+
+.card-figure img.loaded {
+    animation: none;
+    background: none;
+}
+
+@keyframes loading {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+/* Hover effect for source articles */
+.source-article {
+    transition: all 0.3s ease;
+}
+
+/* Responsive adjustments for notification */
+@media (max-width: 640px) {
+    .notification {
+        bottom: 1rem;
+        left: 1rem;
+        right: 1rem;
+        transform: translateY(100px);
+        width: auto;
+    }
+    
+    .notification.show {
+        transform: translateY(0);
+    }
+}
+</style>
+{% endblock %}

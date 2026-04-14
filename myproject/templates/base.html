@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}  Nepali News Aggregator{% endblock %}</title>
+
+{% load static %}
+
+<!-- Main CSS -->
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Font Awesome Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+{% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+<!-- ==================== HEADER SECTION ==================== -->
+<header>
+    <nav>
+        <div class="nav-container">
+            <!-- Logo -->
+            <a href="{% static 'images/logo.png' %}" class="logo">
+                <i class="fas fa-newspaper"></i>
+                <span><h1><h1> Srotalaya</h1></h1> News Aggregator</span>
+            </a>
+            
+            <!-- Desktop Navigation -->
+            <ul class="nav-menu">
+                <li><a href="/" class="nav-link">
+                    <i class="fas fa-home"></i> Home
+                </a></li>
+                <li><a href="/about/" class="nav-link">
+                    <i class="fas fa-info-circle"></i> About
+                </a></li>
+                <li><a href="/categories/" class="nav-link">
+                    <i class="fas fa-th-large"></i> Categories
+                </a></li>
+                <li><a href="/contact/" class="nav-link">
+                    <i class="fas fa-envelope"></i> Contact
+                </a></li>
+            </ul>
+            
+            <!-- Right side actions -->
+            <div class="nav-actions">
+                <button class="search-toggle" aria-label="Search">
+                    <i class="fas fa-search"></i>
+                </button>
+                <button class="theme-toggle" aria-label="Toggle theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <!-- Mobile Menu Button -->
+                <button class="mobile-menu-btn" aria-label="Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Search Bar (Hidden by default) -->
+        <div class="search-bar">
+            <div class="search-container">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search news articles..." id="globalSearch">
+                <button class="close-search">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<!-- Mobile Menu Overlay -->
+<div class="menu-overlay"></div>
+
+<!-- ==================== MAIN CONTENT ==================== -->
+<main>
+    {% block content %}
+    {% endblock %}
+</main>
+
+<!-- ==================== FOOTER SECTION ==================== -->
+<footer>
+    <div class="footer-content">
+        <!-- About Section -->
+        <div class="footer-section">
+            <h3><i class="fas fa-newspaper"></i> Nepali News Aggregator</h3>
+            <p>Your trusted source for latest news from Nepal and around the world. Get real-time updates from multiple trusted sources in one place.</p>
+            <div class="social-links">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="Telegram"><i class="fab fa-telegram"></i></a>
+                <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+        
+        <!-- Quick Links -->
+        <div class="footer-section">
+            <h3><i class="fas fa-link"></i> Quick Links</h3>
+            <ul>
+                <li><a href="/"><i class="fas fa-chevron-right"></i> Home</a></li>
+                <li><a href="/about/"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                <li><a href="/contact/"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                <li><a href="/privacy/"><i class="fas fa-chevron-right"></i> Privacy Policy</a></li>
+                <li><a href="/terms/"><i class="fas fa-chevron-right"></i> Terms of Service</a></li>
+            </ul>
+        </div>
+        
+        <!-- Categories -->
+        <div class="footer-section">
+            <h3><i class="fas fa-tags"></i> Categories</h3>
+            <ul>
+                <li><a href="/category/politics/"><i class="fas fa-chevron-right"></i> Politics</a></li>
+                <li><a href="/category/business/"><i class="fas fa-chevron-right"></i> Business</a></li>
+                <li><a href="/category/technology/"><i class="fas fa-chevron-right"></i> Technology</a></li>
+                <li><a href="/category/sports/"><i class="fas fa-chevron-right"></i> Sports</a></li>
+                <li><a href="/category/entertainment/"><i class="fas fa-chevron-right"></i> Entertainment</a></li>
+            </ul>
+        </div>
+        
+        <!-- Contact Info -->
+        <div class="footer-section">
+            <h3><i class="fas fa-address-card"></i> Contact Info</h3>
+            <ul class="contact-info">
+                <li>
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Kathmandu, Nepal</span>
+                </li>
+                <li>
+                    <i class="fas fa-envelope"></i>
+                    <a href="mailto:info@nepalinews.com">info@nepalinews.com</a>
+                </li>
+                <li>
+                    <i class="fas fa-phone"></i>
+                    <a href="tel:+9771234567890">+977-1-234567890</a>
+                </li>
+                <li>
+                    <i class="fas fa-clock"></i>
+                    <span>24/7 News Coverage</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="footer-bottom">
+        <div class="footer-bottom-content">
+            <p>&copy; 2026 Nepali News Aggregator. All rights reserved.</p>
+            <p class="built-with">
+                Built with <i class="fas fa-heart"></i> using Django
+            </p>
+        </div>
+    </div>
+</footer>
+
+<!-- Back to Top Button -->
+<button class="back-to-top" aria-label="Back to top">
+    <i class="fas fa-arrow-up"></i>
+</button>
+
+<!-- Scripts -->
+<script src="{% static 'js/main.js' %}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

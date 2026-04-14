@@ -1,0 +1,530 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}About Us - Srotalaya News Aggregator | Your Trusted News Source{% endblock %}
+
+{% block meta_description %}
+<meta name="description" content="Srotalaya News Aggregator is Nepal's premier news platform, bringing you real-time updates from trusted sources. Learn about our mission, vision, and commitment to quality journalism.">
+{% endblock %}
+
+{% block meta_keywords %}
+<meta name="keywords" content="about Srotalaya, news aggregator Nepal, Nepali news, trusted news source, news platform, digital journalism Nepal">
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* About Page Specific Styles */
+    .about-hero {
+        background: linear-gradient(135deg, var(--primary-900) 0%, var(--primary-800) 100%);
+        color: white;
+        padding: 4rem 2rem;
+        border-radius: 20px;
+        margin-bottom: 3rem;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .about-hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='rgba(255,255,255,0.05)' d='M10,10 L90,10 L50,50 Z'/%3E%3C/svg%3E");
+        opacity: 0.1;
+    }
+    
+    .about-hero h1 {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        position: relative;
+        z-index: 1;
+    }
+    
+    .about-hero p {
+        font-size: 1.2rem;
+        max-width: 800px;
+        margin: 0 auto;
+        position: relative;
+        z-index: 1;
+        opacity: 0.9;
+    }
+    
+    .mission-vision {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+        margin-bottom: 3rem;
+    }
+    
+    .mission-card, .vision-card {
+        background: white;
+        padding: 2rem;
+        border-radius: 16px;
+        box-shadow: var(--shadow-md);
+        text-align: center;
+        transition: var(--transition-smooth);
+        border: 1px solid var(--gray-200);
+    }
+    
+    .mission-card:hover, .vision-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-xl);
+    }
+    
+    .mission-icon, .vision-icon {
+        font-size: 3rem;
+        color: var(--accent-500);
+        margin-bottom: 1rem;
+    }
+    
+    .mission-card h2, .vision-card h2 {
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+        color: var(--gray-800);
+    }
+    
+    .stats-section {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 2rem;
+        margin-bottom: 3rem;
+    }
+    
+    .stat-card {
+        background: white;
+        padding: 2rem;
+        border-radius: 16px;
+        text-align: center;
+        box-shadow: var(--shadow-sm);
+        border: 1px solid var(--gray-200);
+        transition: var(--transition-smooth);
+    }
+    
+    .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-lg);
+    }
+    
+    .stat-number {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--accent-500);
+        display: block;
+        margin-bottom: 0.5rem;
+    }
+    
+    .stat-label {
+        color: var(--gray-600);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    
+    .team-section {
+        margin-bottom: 3rem;
+    }
+    
+    .team-section h2 {
+        text-align: center;
+        font-size: 2rem;
+        margin-bottom: 2rem;
+        color: var(--gray-800);
+    }
+    
+    .team-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+    }
+    
+    .team-card {
+        background: white;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: var(--shadow-sm);
+        transition: var(--transition-smooth);
+        text-align: center;
+        border: 1px solid var(--gray-200);
+    }
+    
+    .team-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-xl);
+    }
+    
+    .team-image {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+        background: var(--gray-100);
+    }
+    
+    .team-info {
+        padding: 1.5rem;
+    }
+    
+    .team-name {
+        font-size: 1.3rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        color: var(--gray-800);
+    }
+    
+    .team-role {
+        color: var(--accent-500);
+        font-weight: 500;
+        margin-bottom: 1rem;
+    }
+    
+    .team-bio {
+        color: var(--gray-600);
+        font-size: 0.9rem;
+        line-height: 1.6;
+    }
+    
+    .values-section {
+        background: var(--gray-50);
+        padding: 3rem;
+        border-radius: 20px;
+        margin-bottom: 3rem;
+    }
+    
+    .values-section h2 {
+        text-align: center;
+        font-size: 2rem;
+        margin-bottom: 2rem;
+        color: var(--gray-800);
+    }
+    
+    .values-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+    }
+    
+    .value-item {
+        text-align: center;
+        padding: 1.5rem;
+    }
+    
+    .value-icon {
+        font-size: 2.5rem;
+        color: var(--accent-500);
+        margin-bottom: 1rem;
+    }
+    
+    .value-title {
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        color: var(--gray-800);
+    }
+    
+    .value-description {
+        color: var(--gray-600);
+        line-height: 1.6;
+    }
+    
+    .cta-section {
+        background: linear-gradient(135deg, var(--accent-500) 0%, var(--accent-600) 100%);
+        color: white;
+        padding: 4rem 2rem;
+        border-radius: 20px;
+        text-align: center;
+    }
+    
+    .cta-section h2 {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+    }
+    
+    .cta-section p {
+        margin-bottom: 2rem;
+        opacity: 0.9;
+    }
+    
+    .cta-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: white;
+        color: var(--accent-500);
+        padding: 1rem 2rem;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: var(--transition-smooth);
+    }
+    
+    .cta-button:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-lg);
+        gap: 0.8rem;
+    }
+    
+    @media (max-width: 768px) {
+        .about-hero h1 {
+            font-size: 2rem;
+        }
+        
+        .mission-vision {
+            grid-template-columns: 1fr;
+        }
+        
+        .stats-section {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        
+        .values-section {
+            padding: 2rem;
+        }
+    }
+    
+    @media (max-width: 640px) {
+        .stats-section {
+            grid-template-columns: 1fr;
+        }
+        
+        .about-hero {
+            padding: 2rem 1rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Schema Markup for SEO -->
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "name": "About Srotalaya News Aggregator",
+    "description": "Srotalaya is Nepal's premier news aggregation platform, delivering real-time updates from trusted sources across the country.",
+    "url": "{{ request.build_absolute_uri }}",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Srotalaya",
+        "logo": "{{ request.scheme }}://{{ request.get_host }}{% static 'images/logo.png' %}"
+    },
+    "mainEntity": {
+        "@type": "Organization",
+        "name": "Srotalaya News Aggregator",
+        "foundingDate": "2024",
+        "numberOfEmployees": "15",
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Kathmandu",
+            "addressCountry": "Nepal"
+        }
+    }
+}
+</script>
+
+<div class="about-page">
+    <!-- Hero Section -->
+    <section class="about-hero">
+        <div class="hero-content">
+            <h1>About Srotalaya News Aggregator</h1>
+            <p>Your trusted source for real-time news from Nepal and around the world. We bring you curated content from multiple trusted sources in one place.</p>
+        </div>
+    </section>
+    
+    <!-- Mission & Vision -->
+    <div class="mission-vision">
+        <div class="mission-card" data-aos="fade-up">
+            <div class="mission-icon">
+                <i class="fas fa-bullseye"></i>
+            </div>
+            <h2>Our Mission</h2>
+            <p>To democratize news access by providing a centralized platform where Nepali citizens can access reliable, diverse, and real-time news from multiple trusted sources without bias or filter.</p>
+        </div>
+        <div class="vision-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="vision-icon">
+                <i class="fas fa-eye"></i>
+            </div>
+            <h2>Our Vision</h2>
+            <p>To become Nepal's most trusted news aggregator, empowering citizens with accurate information and fostering an informed society through innovative technology and responsible journalism.</p>
+        </div>
+    </div>
+    
+    <!-- Stats Section -->
+    <!-- <div class="stats-section">
+        <div class="stat-card" data-aos="fade-up">
+            <span class="stat-number" data-count="11">0</span>
+            <span class="stat-label">News Sources</span>
+        </div>
+        <div class="stat-card" data-aos="fade-up" data-aos-delay="100">
+            <span class="stat-number" data-count="10000">0</span>
+            <span class="stat-label">Daily Articles</span>
+        </div>
+        <div class="stat-card" data-aos="fade-up" data-aos-delay="200">
+            <span class="stat-number" data-count="500000">0</span>
+            <span class="stat-label">Monthly Readers</span>
+        </div>
+        <div class="stat-card" data-aos="fade-up" data-aos-delay="300">
+            <span class="stat-number" data-count="24">0</span>
+            <span class="stat-label">Hour Updates</span>
+        </div>
+    </div> -->
+    
+    <!-- What We Do -->
+    <div class="values-section">
+        <h2>What Makes Us Different</h2>
+        <div class="values-grid">
+            <div class="value-item" data-aos="fade-up">
+                <div class="value-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="value-title">Real-time Updates</div>
+                <div class="value-description">Get breaking news as it happens with our 24/7 automated monitoring system.</div>
+            </div>
+            <div class="value-item" data-aos="fade-up" data-aos-delay="100">
+                <div class="value-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="value-title">Verified Sources</div>
+                <div class="value-description">We curate content exclusively from trusted, verified news sources.</div>
+            </div>
+            <div class="value-item" data-aos="fade-up" data-aos-delay="200">
+                <div class="value-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="value-title">Trending Topics</div>
+                <div class="value-description">Stay informed about what's trending in Nepal and globally.</div>
+            </div>
+            <div class="value-item" data-aos="fade-up" data-aos-delay="300">
+                <div class="value-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <div class="value-title">Mobile Optimized</div>
+                <div class="value-description">Access news seamlessly across all devices with our responsive design.</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Our Story -->
+    <div class="mission-vision">
+        <div class="mission-card" data-aos="fade-up">
+            <div class="mission-icon">
+                <i class="fas fa-history"></i>
+            </div>
+            <h2>Our Story</h2>
+            <p>Founded in 2024, Srotalaya emerged from a simple idea: Nepali citizens deserve easy access to reliable news from multiple perspectives. We recognized that people were spending too much time jumping between different news websites. Our solution? A centralized platform that aggregates news from all major Nepali sources in real-time.</p>
+        </div>
+        <div class="vision-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="vision-icon">
+                <i class="fas fa-handshake"></i>
+            </div>
+            <h2>Our Commitment</h2>
+            <p>We are committed to transparency, accuracy, and neutrality. We don't create news; we organize it. Our algorithms work without editorial bias, ensuring you get a complete picture of events from all angles.</p>
+        </div>
+    </div>
+    
+    <!-- Team Section -->
+    <!-- <div class="team-section">
+        <h2 data-aos="fade-up">Meet Our Leadership</h2>
+        <div class="team-grid">
+            <div class="team-card" data-aos="fade-up">
+                <img src="{% static 'images/team/ceo.jpg' %}" alt="Founder & CEO" class="team-image" onerror="this.src='https://via.placeholder.com/400x300?text=Team+Member'">
+                <div class="team-info">
+                    <div class="team-name">Rajesh Sharma</div>
+                    <div class="team-role">Founder & CEO</div>
+                    <div class="team-bio">Former tech journalist with 15+ years of experience in digital media and news aggregation technology.</div>
+                </div>
+            </div>
+            <div class="team-card" data-aos="fade-up" data-aos-delay="100">
+                <img src="{% static 'images/team/cto.jpg' %}" alt="CTO" class="team-image" onerror="this.src='https://via.placeholder.com/400x300?text=Team+Member'">
+                <div class="team-info">
+                    <div class="team-name">Sita Gurung</div>
+                    <div class="team-role">Chief Technology Officer</div>
+                    <div class="team-bio">AI and machine learning expert leading our news aggregation algorithm development.</div>
+                </div>
+            </div>
+            <div class="team-card" data-aos="fade-up" data-aos-delay="200">
+                <img src="{% static 'images/team/editor.jpg' %}" alt="Editor" class="team-image" onerror="this.src='https://via.placeholder.com/400x300?text=Team+Member'">
+                <div class="team-info">
+                    <div class="team-name">Bikram Thapa</div>
+                    <div class="team-role">Head of Content</div>
+                    <div class="team-bio">Experienced editor ensuring quality and relevance of aggregated content.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+     -->
+    <!-- CTA Section -->
+    <div class="cta-section" data-aos="fade-up">
+        <h2>Ready to Stay Informed?</h2>
+        <p>Join thousands of Nepali readers who trust Srotalaya for their daily news</p>
+        <a href="/" class="cta-button">
+            <span>Explore Latest News</span>
+            <i class="fas fa-arrow-right"></i>
+        </a>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Animated counter for stats
+    const counters = document.querySelectorAll('.stat-number');
+    const speed = 200;
+    
+    const animateCounter = (counter) => {
+        const target = parseInt(counter.getAttribute('data-count'));
+        const count = parseInt(counter.innerText);
+        const increment = target / speed;
+        
+        if (count < target) {
+            counter.innerText = Math.ceil(count + increment);
+            setTimeout(() => animateCounter(counter), 1);
+        } else {
+            counter.innerText = target.toLocaleString();
+        }
+    };
+    
+    // Intersection Observer for counters
+    const observerOptions = {
+        threshold: 0.5,
+        rootMargin: '0px'
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const counter = entry.target;
+                if (counter.innerText === '0') {
+                    animateCounter(counter);
+                }
+                observer.unobserve(counter);
+            }
+        });
+    }, observerOptions);
+    
+    counters.forEach(counter => {
+        observer.observe(counter);
+    });
+    
+    // Add AOS-like fade animations
+    const animatedElements = document.querySelectorAll('[data-aos]');
+    
+    const fadeObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+                fadeObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1, rootMargin: '50px' });
+    
+    animatedElements.forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(20px)';
+        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        fadeObserver.observe(el);
+    });
+});
+</script>
+{% endblock %}
